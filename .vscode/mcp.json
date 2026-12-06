@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    { "type": "promptString", "id": "vetklinik-token", "description": "VetKlinik MCP erişim anahtarı (Profil sayfasından)", "password": true }
+  ],
+  "servers": {
+    "vetklinik": {
+      "type": "http",
+      "url": "http://localhost:5080/mcp",
+      "headers": { "Authorization": "Bearer ${input:vetklinik-token}" }
+    }
+  }
+}

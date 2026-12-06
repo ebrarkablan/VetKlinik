@@ -1,0 +1,30 @@
+@model List<Veteriner>
+@{ ViewData["Title"] = "Veterinerler"; var admin = User.IsInRole(Roller.Admin); }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Veteriner Hekimler</h1>
+    @if (admin) { <a class="btn btn-vet" asp-action="Create"><i class="bi bi-plus"></i> Yeni Veteriner</a> }
+</div>
+<div class="card"><div class="card-body p-0">
+<table class="table table-hover mb-0">
+    <thead><tr><th>Hekim</th><th>Uzmanlık</th><th>Hizmetler</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var v in Model)
+    {
+        <tr>
+            <td class="fw-semibold">@v.Unvan @v.AdSoyad</td>
+            <td>@foreach (var u in v.Uzmanliklar) { <span class="badge bg-vet me-1">@u.Ad</span> }</td>
+            <td class="small">@string.Join(", ", v.Hizmetler.Select(h => h.Ad))</td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@v.Id">Detay</a>
+                @if (admin)
+                {
+                    <a class="btn btn-sm btn-outline-secondary" asp-controller="Musaitlikler" asp-action="Index" asp-route-veterinerId="@v.Id">Müsaitlik</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@v.Id">Düzenle</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@v.Id">Sil</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div></div>

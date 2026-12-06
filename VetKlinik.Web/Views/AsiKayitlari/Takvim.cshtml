@@ -1,0 +1,22 @@
+@model AsiTakvimiDto
+@{ ViewData["Title"] = Model.HayvanAdi + " - Aşı Takvimi"; }
+<h1 class="h4 mb-3">@Model.HayvanAdi - Aşı Takvimi</h1>
+<div class="row g-3">
+    <div class="col-md-6"><div class="card"><div class="card-body">
+        <h2 class="h6 fw-semibold">Yaklaşan Aşılar</h2>
+        @if (Model.Yaklasan.Count == 0) { <p class="text-muted mb-0">Planlanmış aşı yok.</p> }
+        <ul class="list-group list-group-flush">
+        @foreach (var a in Model.Yaklasan)
+        {
+            <li class="list-group-item d-flex justify-content-between"><span>@a.AsiAdi</span><span>@Bicim.Gun(a.SonrakiDozTarihi!.Value) <span class="badge bg-@(a.Durum == "Gecikti" ? "danger" : "warning text-dark")">@a.Durum</span></span></li>
+        }
+        </ul>
+    </div></div></div>
+    <div class="col-md-6"><div class="card"><div class="card-body">
+        <h2 class="h6 fw-semibold">Aşı Geçmişi</h2>
+        <ul class="list-group list-group-flush">
+        @foreach (var a in Model.Gecmis) { <li class="list-group-item d-flex justify-content-between"><span>@a.AsiAdi</span><span>@Bicim.Gun(a.YapildigiTarih)</span></li> }
+        </ul>
+    </div></div></div>
+</div>
+<p class="small text-muted mt-2">Bu veri REST API'de <code>GET /api/hayvanlar/@Model.EvcilHayvanId/asilar</code> ve MCP'de <code>asi_takvimi</code> aracıyla da alınabilir.</p>

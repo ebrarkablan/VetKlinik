@@ -1,0 +1,48 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+    var asilar = (List<AsiKaydi>)ViewBag.Asilar;
+    var randevular = (List<Randevu>)ViewBag.Randevular;
+    var sahibi = Model.SahipId == User.KullaniciId() || User.IsInRole(Roller.Admin);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@Model.Ad</h1>
+    <div>
+        @if (sahibi)
+        {
+            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Düzenle</a>
+            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Sil</a>
+        }
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card"><div class="card-body">
+        @if (Model.FotoYolu is not null) { <img src="@Model.FotoYolu" class="hayvan-foto mb-3" alt="@Model.Ad" /> }
+        <dl class="row mb-0 small">
+            <dt class="col-5">Tür</dt><dd class="col-7">@Model.Tur</dd>
+            <dt class="col-5">Irk</dt><dd class="col-7">@Model.Irk</dd>
+            <dt class="col-5">Doğum Tarihi</dt><dd class="col-7">@Bicim.Gun(Model.DogumTarihi)</dd>
+            <dt class="col-5">Kilo</dt><dd class="col-7">@Model.Kilo kg</dd>
+            <dt class="col-5">Sahibi</dt><dd class="col-7">@Model.Sahip?.AdSoyad</dd>
+        </dl>
+    </div></div></div>
+    <div class="col-md-8">
+        <div class="card mb-3"><div class="card-body">
+            <div class="d-flex justify-content-between"><h2 class="h6 fw-semibold">Aşı Kayıtları</h2>
+                @if (User.IsInRole(Roller.Admin) || User.IsInRole(Roller.Veteriner)) { <a class="btn btn-sm btn-vet" asp-controller="AsiKayitlari" asp-action="Create" asp-route-hayvanId="@Model.Id">Aşı Ekle</a> }</div>
+            <table class="table table-sm mb-0"><thead><tr><th>Aşı</th><th>Yapıldığı</th><th>Sonraki Doz</th></tr></thead><tbody>
+            @foreach (var a in asilar) { <tr><td>@a.AsiAdi</td><td>@Bicim.Gun(a.YapildigiTarih)</td><td>@(a.SonrakiDozTarihi.HasValue ? Bicim.Gun(a.SonrakiDozTarihi.Value) : "-")</td></tr> }
+            </tbody></table>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <h2 class="h6 fw-semibold">Randevu ve Muayene Geçmişi</h2>
+            <table class="table table-sm mb-0"><thead><tr><th>Tarih</th><th>Hizmet</th><th>Hekim</th><th>Durum</th><th>Muayene Notu</th></tr></thead><tbody>
+            @foreach (var r in randevular)
+            {
+                <tr><td><a asp-controller="Randevular" asp-action="Details" asp-route-id="@r.Id">@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</a></td><td>@r.Hizmet?.Ad</td><td>@r.Veteriner?.AdSoyad</td>
+                    <td><partial name="_DurumRozeti" model="r.Durum" /></td><td class="small">@r.MuayeneNotu</td></tr>
+            }
+            </tbody></table>
+        </div></div>
+    </div>
+</div>

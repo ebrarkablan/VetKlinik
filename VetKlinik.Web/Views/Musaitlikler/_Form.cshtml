@@ -1,0 +1,9 @@
+@model Musaitlik
+<div asp-validation-summary="All" class="text-danger small"></div>
+<input type="hidden" asp-for="Id" />
+<div class="mb-3"><label asp-for="VeterinerId" class="form-label"></label><select asp-for="VeterinerId" class="form-select" asp-items="ViewBag.Veterinerler"><option value="">Seçiniz</option></select></div>
+<div class="mb-3"><label asp-for="Gun" class="form-label"></label><select asp-for="Gun" class="form-select" asp-items="ViewBag.Gunler"></select></div>
+<div class="row">
+    <div class="col-6 mb-3"><label asp-for="Baslangic" class="form-label"></label><input asp-for="Baslangic" type="time" class="form-control" /></div>
+    <div class="col-6 mb-3"><label asp-for="Bitis" class="form-label"></label><input asp-for="Bitis" type="time" class="form-control" /><span asp-validation-for="Bitis"></span></div>
+</div>

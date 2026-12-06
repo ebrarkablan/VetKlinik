@@ -1,0 +1,23 @@
+@model List<EvcilHayvan>
+@{ ViewData["Title"] = "Evcil Hayvanlar"; var uye = User.IsInRole(Roller.Uye); var bugun = DateOnly.FromDateTime(DateTime.Today); }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">@(uye ? "Hayvanlarım" : "Evcil Hayvanlar")</h1>
+    @if (uye || User.IsInRole(Roller.Admin)) { <a class="btn btn-vet" asp-action="Create"><i class="bi bi-plus"></i> Hayvan Ekle</a> }
+</div>
+@if (Model.Count == 0) { <div class="alert alert-info">Henüz kayıtlı evcil hayvan yok.</div> }
+<div class="row g-3">
+@foreach (var h in Model)
+{
+    <div class="col-md-4"><div class="card h-100">
+        @if (h.FotoYolu is not null) { <img src="@h.FotoYolu" class="hayvan-foto" alt="@h.Ad" /> }
+        <div class="card-body">
+            <h2 class="h5 fw-semibold mb-1">@h.Ad</h2>
+            <p class="text-muted small mb-2">@h.Tur · @h.Irk · @(bugun.Year - h.DogumTarihi.Year) yaş · @h.Kilo kg</p>
+            @if (!uye) { <p class="small mb-2">Sahibi: @h.Sahip?.AdSoyad</p> }
+            <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@h.Id">Detay</a>
+            <a class="btn btn-sm btn-outline-secondary" asp-controller="AsiKayitlari" asp-action="Takvim" asp-route-id="@h.Id">Aşı Takvimi</a>
+            @if (uye) { <a class="btn btn-sm btn-vet" asp-controller="Randevular" asp-action="Create" asp-route-hayvanId="@h.Id">Randevu Al</a> }
+        </div>
+    </div></div>
+}
+</div>

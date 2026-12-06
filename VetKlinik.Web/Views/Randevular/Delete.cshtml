@@ -1,0 +1,5 @@
+@model Randevu
+@{ ViewData["Title"] = "Randevuyu Sil"; }
+<h1 class="h4">Randevuyu Sil</h1>
+<div class="alert alert-warning">#@Model.Id - @Model.EvcilHayvan?.Ad, @Model.Hizmet?.Ad, @Model.Baslangic.ToString("dd.MM.yyyy HH:mm") kalıcı olarak silinecek.</div>
+<form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-danger">Sil</button> <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Vazgeç</a></form>

@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/*
+!.vscode/mcp.json
+*.user
+*.db
+*.db-shm
+*.db-wal
+VetKlinik.Web/wwwroot/uploads/
+appsettings.*.local.json

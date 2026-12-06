@@ -1,0 +1,11 @@
+@model UzmanlikAlani
+@{ ViewData["Title"] = "Uzmanlık Alanı"; }
+<h1 class="h4 mb-3">Uzmanlık Alanı</h1>
+<div class="card col-lg-5"><div class="card-body">
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="Ad" class="form-label">Ad</label><input asp-for="Ad" class="form-control" /><span asp-validation-for="Ad"></span></div>
+    <button class="btn btn-vet">Kaydet</button> <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

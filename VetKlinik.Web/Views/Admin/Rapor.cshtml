@@ -1,0 +1,21 @@
+@model List<HizmetRaporDto>
+@{ ViewData["Title"] = "Hizmet / Ciro Raporu"; }
+<h1 class="h4 mb-3">Hizmet Türüne Göre Randevu ve Ciro Raporu</h1>
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto"><label class="form-label small">Başlangıç</label><input type="date" name="baslangic" value="@(((DateOnly?)ViewBag.Baslangic)?.ToString("yyyy-MM-dd"))" class="form-control" /></div>
+    <div class="col-auto"><label class="form-label small">Bitiş</label><input type="date" name="bitis" value="@(((DateOnly?)ViewBag.Bitis)?.ToString("yyyy-MM-dd"))" class="form-control" /></div>
+    <div class="col-auto"><button class="btn btn-vet">Filtrele</button></div>
+</form>
+<div class="card"><div class="card-body">
+<table class="table mb-0">
+    <thead><tr><th>Hizmet</th><th class="text-end">Randevu Sayısı</th><th class="text-end">Tamamlanan</th><th class="text-end">Ciro</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr><td>@r.HizmetAdi</td><td class="text-end">@r.RandevuSayisi</td><td class="text-end">@r.TamamlananSayisi</td><td class="text-end">@Bicim.Para(r.Ciro)</td></tr>
+    }
+    </tbody>
+    <tfoot class="fw-semibold"><tr><td>Toplam</td><td class="text-end">@Model.Sum(x => x.RandevuSayisi)</td><td class="text-end">@Model.Sum(x => x.TamamlananSayisi)</td><td class="text-end">@Bicim.Para(Model.Sum(x => x.Ciro))</td></tr></tfoot>
+</table>
+</div></div>
+<p class="small text-muted mt-2">Ciroya sadece tamamlanan randevular dahildir; reddedilen ve iptal edilenler sayılmaz. Aynı veri REST API'den de alınabilir: <code>GET /api/raporlar/hizmet-ciro</code></p>

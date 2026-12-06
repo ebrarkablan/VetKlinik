@@ -1,0 +1,5 @@
+@model Veteriner
+@{ ViewData["Title"] = "Veterineri Sil"; }
+<h1 class="h4">Veterineri Sil</h1>
+<div class="alert alert-warning"><strong>@Model.AdSoyad</strong> ve giriş hesabı silinecek. Emin misiniz?</div>
+<form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id" /><button class="btn btn-danger">Sil</button> <a asp-action="Index" class="btn btn-link">Vazgeç</a></form>

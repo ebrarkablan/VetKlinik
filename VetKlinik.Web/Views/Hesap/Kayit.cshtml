@@ -1,0 +1,20 @@
+@model KayitVM
+@{ ViewData["Title"] = "Üye Ol"; }
+<div class="row justify-content-center"><div class="col-md-6">
+<div class="card"><div class="card-body p-4">
+    <h1 class="h4 mb-1">Üye Ol</h1>
+    <p class="text-muted small">Hayvan sahibi olarak kayıt olun; evcil hayvanlarınızı ekleyip randevu alabilirsiniz.</p>
+    <form asp-action="Kayit" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="mb-3"><label asp-for="AdSoyad" class="form-label"></label><input asp-for="AdSoyad" class="form-control" /><span asp-validation-for="AdSoyad"></span></div>
+        <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email"></span></div>
+        <div class="mb-3"><label asp-for="Telefon" class="form-label"></label><input asp-for="Telefon" class="form-control" /><span asp-validation-for="Telefon"></span></div>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label asp-for="Sifre" class="form-label"></label><input asp-for="Sifre" class="form-control" /><span asp-validation-for="Sifre"></span></div>
+            <div class="col-md-6 mb-3"><label asp-for="SifreTekrar" class="form-label"></label><input asp-for="SifreTekrar" class="form-control" /><span asp-validation-for="SifreTekrar"></span></div>
+        </div>
+        <button class="btn btn-vet w-100">Kayıt Ol</button>
+    </form>
+</div></div>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,30 @@
+@model RandevuOlusturDto
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="row">
+    <div class="col-md-6 mb-3"><label asp-for="EvcilHayvanId" class="form-label"></label>
+        <select asp-for="EvcilHayvanId" class="form-select" asp-items="ViewBag.Hayvanlar"><option value="">Seçiniz</option></select>
+        <span asp-validation-for="EvcilHayvanId"></span></div>
+    <div class="col-md-6 mb-3"><label asp-for="HizmetId" class="form-label"></label>
+        <select asp-for="HizmetId" class="form-select" asp-items="ViewBag.Hizmetler"><option value="">Seçiniz</option></select>
+        <span asp-validation-for="HizmetId"></span></div>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Tarih</label>
+        <input type="date" id="tarih" class="form-control" value="@Model.Baslangic.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" /></div>
+    <div class="col-md-6 mb-3"><label asp-for="VeterinerId" class="form-label"></label>
+        <select asp-for="VeterinerId" class="form-select" asp-items="ViewBag.Veterinerler"><option value="">Seçiniz</option></select>
+        <span asp-validation-for="VeterinerId"></span></div>
+</div>
+
+<div class="card bg-light mb-3"><div class="card-body">
+    <h2 class="h6 fw-semibold mb-2"><i class="bi bi-clock-history"></i> Uygun Saatler</h2>
+    <div id="uygunSaatler" class="small text-muted">Hizmet ve tarih seçince hekimlerin boş saatleri burada listelenir.</div>
+</div></div>
+
+<div class="row">
+    <div class="col-md-6 mb-3"><label asp-for="Baslangic" class="form-label"></label>
+        <input asp-for="Baslangic" type="datetime-local" step="900" class="form-control" value="@Model.Baslangic.ToString("yyyy-MM-ddTHH:mm")" />
+        <span asp-validation-for="Baslangic"></span>
+        <div class="form-text">Listeden saat seçebilir veya elle girebilirsiniz; uygun değilse sistem uyarır.</div></div>
+    <div class="col-md-6 mb-3"><label asp-for="SahipNotu" class="form-label"></label><textarea asp-for="SahipNotu" class="form-control" rows="2"></textarea></div>
+</div>

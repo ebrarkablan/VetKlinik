@@ -1,0 +1,19 @@
+@model List<AsiKaydi>
+@{ ViewData["Title"] = "Aşı Kayıtları"; var yetkili = User.IsInRole(Roller.Admin) || User.IsInRole(Roller.Veteriner); var bugun = DateOnly.FromDateTime(DateTime.Today); }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Aşı Kayıtları</h1>
+    @if (yetkili) { <a class="btn btn-vet" asp-action="Create" asp-route-hayvanId="@ViewBag.HayvanId"><i class="bi bi-plus"></i> Aşı Kaydı Ekle</a> }
+</div>
+<form method="get" class="mb-3 col-md-4">
+    <select name="hayvanId" class="form-select" asp-items="ViewBag.Hayvanlar" onchange="this.form.submit()"><option value="">Tüm hayvanlar</option></select>
+</form>
+<div class="card"><div class="card-body p-0">
+<table class="table mb-0"><thead><tr><th>Hayvan</th><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th></th></tr></thead><tbody>
+@foreach (var a in Model)
+{
+    <tr><td><a asp-controller="EvcilHayvanlar" asp-action="Details" asp-route-id="@a.EvcilHayvanId">@a.EvcilHayvan?.Ad</a></td><td>@a.AsiAdi</td><td>@Bicim.Gun(a.YapildigiTarih)</td>
+        <td>@if (a.SonrakiDozTarihi is DateOnly d) { @Bicim.Gun(d) if (d < bugun) { <span class="badge bg-danger ms-1">Gecikti</span> } else if (d <= bugun.AddDays(30)) { <span class="badge bg-warning text-dark ms-1">Yaklaşıyor</span> } } else { <span>-</span> }</td>
+        <td class="text-end text-nowrap">@if (yetkili) { <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@a.Id">Düzenle</a> <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@a.Id">Sil</a> }</td></tr>
+}
+</tbody></table>
+</div></div>

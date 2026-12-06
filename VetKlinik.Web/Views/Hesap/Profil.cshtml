@@ -1,0 +1,35 @@
+@model AppUser
+@{
+    ViewData["Title"] = "Profil";
+    var roller = (IList<string>)ViewBag.Roller;
+    var token = TempData["YeniToken"] as string;
+    var mcpUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/mcp";
+}
+<h1 class="h4 mb-3">Profilim</h1>
+<div class="row g-3">
+    <div class="col-md-5"><div class="card"><div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-4">Ad Soyad</dt><dd class="col-8">@Model.AdSoyad</dd>
+            <dt class="col-4">E-posta</dt><dd class="col-8">@Model.Email</dd>
+            <dt class="col-4">Rol</dt><dd class="col-8">@string.Join(", ", roller)</dd>
+        </dl>
+    </div></div></div>
+    <div class="col-md-7"><div class="card"><div class="card-body">
+        <h2 class="h6 fw-semibold"><i class="bi bi-robot"></i> Yapay Zekâ Asistanı (MCP) Erişimi</h2>
+        <p class="small text-muted">Claude Desktop, VS Code veya MCP Inspector gibi bir istemciyi bu uygulamaya bağlamak için kişisel erişim anahtarı üretin. Asistan yalnızca sizin verilerinizi görebilir.</p>
+        <p class="small mb-1">MCP adresi: <code>@mcpUrl</code></p>
+        <p class="small">Başlık: <code>Authorization: Bearer &lt;anahtar&gt;</code></p>
+        @if (token is not null)
+        {
+            <div class="alert alert-warning small">
+                <strong>Yeni anahtarınız (sadece bir kez gösterilir):</strong><br />
+                <code class="user-select-all">@token</code>
+            </div>
+        }
+        else if (Model.McpTokenHash is not null)
+        {
+            <p class="small text-success"><i class="bi bi-check-circle"></i> Aktif bir anahtarınız var. Yeni anahtar üretirseniz eskisi geçersiz olur.</p>
+        }
+        <form asp-action="TokenUret" method="post"><button class="btn btn-outline-secondary btn-sm">Yeni Anahtar Üret</button></form>
+    </div></div></div>
+</div>

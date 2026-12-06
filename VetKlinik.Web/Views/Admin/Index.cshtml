@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Admin Paneli";
+    var bekleyenler = (List<Randevu>)ViewBag.Bekleyenler;
+}
+<h1 class="h4 mb-3">Admin Paneli</h1>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="stat">@ViewBag.BekleyenSayisi</div><div class="text-muted">Onay bekleyen randevu</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="stat">@ViewBag.VeterinerSayisi</div><div class="text-muted">Veteriner</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="stat">@ViewBag.HizmetSayisi</div><div class="text-muted">Hizmet</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="stat">@ViewBag.HayvanSayisi</div><div class="text-muted">Kayıtlı evcil hayvan</div></div></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-lg-8"><div class="card"><div class="card-body">
+        <h2 class="h6 fw-semibold">Onay Bekleyen Randevular</h2>
+        @if (bekleyenler.Count == 0) { <p class="text-muted mb-0">Bekleyen randevu yok.</p> }
+        else
+        {
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var r in bekleyenler)
+                {
+                    <tr>
+                        <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td><td>@r.EvcilHayvan?.Ad</td><td>@r.Hizmet?.Ad</td><td>@r.Veteriner?.AdSoyad</td>
+                        <td class="text-end text-nowrap">
+                            <form asp-controller="Randevular" asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline"><button class="btn btn-success btn-sm">Onayla</button></form>
+                            <form asp-controller="Randevular" asp-action="Reddet" asp-route-id="@r.Id" method="post" class="d-inline"><button class="btn btn-outline-danger btn-sm">Reddet</button></form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div></div></div>
+    <div class="col-lg-4"><div class="card"><div class="card-body">
+        <h2 class="h6 fw-semibold">Hızlı Erişim</h2>
+        <div class="list-group list-group-flush">
+            <a class="list-group-item list-group-item-action" asp-controller="Klinik" asp-action="Edit">Klinik ve çalışma saatleri</a>
+            <a class="list-group-item list-group-item-action" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a>
+            <a class="list-group-item list-group-item-action" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a>
+            <a class="list-group-item list-group-item-action" asp-controller="Musaitlikler" asp-action="Index">Müsaitlik saatleri</a>
+            <a class="list-group-item list-group-item-action" asp-controller="Admin" asp-action="Rapor">Hizmet / ciro raporu</a>
+            <a class="list-group-item list-group-item-action" href="/api/raporlar/hizmet-ciro" target="_blank">API: /api/raporlar/hizmet-ciro</a>
+        </div>
+    </div></div></div>
+</div>

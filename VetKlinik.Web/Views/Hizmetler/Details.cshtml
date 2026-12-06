@@ -1,0 +1,9 @@
+@model Hizmet
+@{ ViewData["Title"] = Model.Ad; }
+<h1 class="h4">@Model.Ad</h1>
+<div class="card col-lg-7"><div class="card-body">
+    <p>@Model.Aciklama</p>
+    <p><strong>Süre:</strong> @Model.SureDakika dk · <strong>Ücret:</strong> @Bicim.Para(Model.Ucret)</p>
+    <p class="mb-0"><strong>Bu hizmeti veren hekimler:</strong> @(Model.Veterinerler.Any() ? string.Join(", ", Model.Veterinerler.Select(v => v.AdSoyad)) : "-")</p>
+</div></div>
+<a asp-action="Index" class="btn btn-link mt-2">Listeye dön</a>

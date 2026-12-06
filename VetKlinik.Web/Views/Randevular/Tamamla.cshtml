@@ -1,0 +1,13 @@
+@model TamamlaVM
+@{ ViewData["Title"] = "Muayene Notu"; }
+<h1 class="h4 mb-1">Muayene Notu</h1>
+<p class="text-muted">@Model.Ozet</p>
+<div class="card col-lg-8"><div class="card-body">
+<form asp-action="Tamamla" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="RandevuId" /><input type="hidden" asp-for="Ozet" />
+    <div class="mb-3"><label asp-for="MuayeneNotu" class="form-label"></label><textarea asp-for="MuayeneNotu" class="form-control" rows="6"></textarea><span asp-validation-for="MuayeneNotu"></span></div>
+    <button class="btn btn-vet">Kaydet ve Tamamla</button> <a asp-action="Details" asp-route-id="@Model.RandevuId" class="btn btn-link">Vazgeç</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

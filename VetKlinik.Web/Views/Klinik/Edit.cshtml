@@ -1,0 +1,19 @@
+@model Klinik
+@{ ViewData["Title"] = "Klinik Bilgileri"; }
+<h1 class="h4 mb-3">Klinik Bilgileri ve Çalışma Saatleri</h1>
+<div class="card col-lg-7"><div class="card-body">
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="Ad" class="form-label"></label><input asp-for="Ad" class="form-control" /><span asp-validation-for="Ad"></span></div>
+    <div class="mb-3"><label asp-for="Adres" class="form-label"></label><input asp-for="Adres" class="form-control" /></div>
+    <div class="mb-3"><label asp-for="Telefon" class="form-label"></label><input asp-for="Telefon" class="form-control" /><span asp-validation-for="Telefon"></span></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="AcilisSaati" class="form-label"></label><input asp-for="AcilisSaati" type="time" class="form-control" /></div>
+        <div class="col-md-6 mb-3"><label asp-for="KapanisSaati" class="form-label"></label><input asp-for="KapanisSaati" type="time" class="form-control" /><span asp-validation-for="KapanisSaati"></span></div>
+    </div>
+    <div class="form-check mb-3"><input asp-for="PazarAcik" class="form-check-input" /><label asp-for="PazarAcik" class="form-check-label"></label></div>
+    <button class="btn btn-vet">Kaydet</button>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

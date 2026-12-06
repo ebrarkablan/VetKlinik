@@ -1,0 +1,20 @@
+@model Veteriner
+@{ ViewData["Title"] = Model.AdSoyad; }
+<h1 class="h4">@Model.Unvan @Model.AdSoyad</h1>
+<div class="row g-3">
+<div class="col-md-6"><div class="card"><div class="card-body">
+    <p><strong>Uzmanlık:</strong> @string.Join(", ", Model.Uzmanliklar.Select(u => u.Ad))</p>
+    <p><strong>Hizmetler:</strong> @string.Join(", ", Model.Hizmetler.Select(h => h.Ad))</p>
+    <p class="mb-0"><strong>Telefon:</strong> @Model.Telefon</p>
+</div></div></div>
+<div class="col-md-6"><div class="card"><div class="card-body">
+    <h2 class="h6 fw-semibold">Haftalık Müsaitlik</h2>
+    <ul class="list-unstyled mb-0">
+    @foreach (var m in Model.Musaitlikler.OrderBy(m => ((int)m.Gun + 6) % 7).ThenBy(m => m.Baslangic))
+    {
+        <li>@Gunler.Ad(m.Gun): @m.Baslangic.ToString("HH:mm") - @m.Bitis.ToString("HH:mm")</li>
+    }
+    </ul>
+</div></div></div>
+</div>
+<a asp-action="Index" class="btn btn-link mt-2">Listeye dön</a>

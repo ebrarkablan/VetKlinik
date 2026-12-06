@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var klinik = ViewBag.Klinik as Klinik;
+    var hizmetler = (List<HizmetDto>)ViewBag.Hizmetler;
+    var veterinerler = (List<VeterinerDto>)ViewBag.Veterinerler;
+}
+<div class="hero p-5 mb-4">
+    <h1 class="display-6 fw-semibold">@klinik?.Ad</h1>
+    <p class="lead mb-1">Evcil dostunuz için online randevu, aşı takvimi ve muayene geçmişi tek yerde.</p>
+    <p class="mb-4"><i class="bi bi-clock"></i> Hafta içi ve cumartesi @klinik?.AcilisSaati.ToString("HH:mm") - @klinik?.KapanisSaati.ToString("HH:mm") · <i class="bi bi-geo-alt"></i> @klinik?.Adres · <i class="bi bi-telephone"></i> @klinik?.Telefon</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-light btn-lg" asp-controller="Randevular" asp-action="Create">Randevu Al</a>
+    }
+    else
+    {
+        <a class="btn btn-light btn-lg" asp-controller="Hesap" asp-action="Kayit">Üye Ol ve Randevu Al</a>
+        <a class="btn btn-outline-light btn-lg ms-2" asp-controller="Hesap" asp-action="Giris">Giriş Yap</a>
+    }
+</div>
+
+<h2 class="h4 mb-3">Hizmetlerimiz</h2>
+<div class="row g-3 mb-5">
+    @foreach (var h in hizmetler)
+    {
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h6 fw-semibold">@h.Ad</h3>
+                <p class="text-muted small mb-2">@h.Aciklama</p>
+                <span class="badge bg-light text-dark"><i class="bi bi-hourglass-split"></i> @h.SureDakika dk</span>
+                <span class="badge bg-light text-vet">@Bicim.Para(h.Ucret)</span>
+            </div></div>
+        </div>
+    }
+</div>
+
+<h2 class="h4 mb-3">Hekimlerimiz</h2>
+<div class="row g-3">
+    @foreach (var v in veterinerler)
+    {
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h6 fw-semibold"><i class="bi bi-person-badge text-vet"></i> @v.Unvan @v.AdSoyad</h3>
+                <div class="mb-2">@foreach (var u in v.Uzmanliklar) { <span class="badge bg-vet me-1">@u</span> }</div>
+                <div class="small text-muted">Hizmetler: @string.Join(", ", v.Hizmetler)</div>
+            </div></div>
+        </div>
+    }
+</div>

@@ -1,0 +1,36 @@
+@model VeterinerFormVM
+@{ bool yeni = Model.Id == 0; }
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="row">
+    <div class="col-md-8 mb-3"><label asp-for="AdSoyad" class="form-label"></label><input asp-for="AdSoyad" class="form-control" /><span asp-validation-for="AdSoyad"></span></div>
+    <div class="col-md-4 mb-3"><label asp-for="Unvan" class="form-label"></label><input asp-for="Unvan" class="form-control" /></div>
+</div>
+<div class="mb-3"><label asp-for="Telefon" class="form-label"></label><input asp-for="Telefon" class="form-control" /><span asp-validation-for="Telefon"></span></div>
+@if (yeni)
+{
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" data-val-required="Giriş e-postası zorunludur." /><span asp-validation-for="Email"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="Sifre" class="form-label"></label><input asp-for="Sifre" class="form-control" data-val-required="Şifre zorunludur." /><span asp-validation-for="Sifre"></span></div>
+    </div>
+}
+else
+{
+    <p class="small text-muted">Giriş hesabı: @Model.Email</p>
+}
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Uzmanlık Alanları</label>
+        @foreach (var u in Model.TumUzmanliklar)
+        {
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="SeciliUzmanliklar" value="@u.Value" id="u@(u.Value)" checked="@u.Selected" /><label class="form-check-label" for="u@(u.Value)">@u.Text</label></div>
+        }
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Verebildiği Hizmetler</label>
+        @foreach (var h in Model.TumHizmetler)
+        {
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="SeciliHizmetler" value="@h.Value" id="h@(h.Value)" checked="@h.Selected" /><label class="form-check-label" for="h@(h.Value)">@h.Text</label></div>
+        }
+    </div>
+</div>

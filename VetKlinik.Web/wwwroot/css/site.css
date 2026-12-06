@@ -1,0 +1,18 @@
+:root { --vet: #127a6b; --vet-acik: #e7f4f1; }
+html { font-size: 15px; }
+body { background: #f7f9f9; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.bg-vet { background: var(--vet) !important; }
+.btn-vet { background: var(--vet); color: #fff; }
+.btn-vet:hover { background: #0e6357; color: #fff; }
+.text-vet { color: var(--vet); }
+.hero { background: linear-gradient(135deg, var(--vet), #1f9d8a); color: #fff; border-radius: 1rem; }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.stat { font-size: 2rem; font-weight: 600; color: var(--vet); }
+.slot-btn { margin: 0 .35rem .35rem 0; }
+.slot-btn.active { background: var(--vet); color: #fff; border-color: var(--vet); }
+.hayvan-foto { width: 100%; max-height: 220px; object-fit: cover; border-radius: .5rem; }
+.field-validation-error { color: #dc3545; font-size: .875em; }
+.input-validation-error { border-color: #dc3545; }
+.validation-summary-errors ul { margin-bottom: 0; }
+table td, table th { vertical-align: middle; }
