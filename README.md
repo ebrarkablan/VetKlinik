@@ -296,3 +296,27 @@ Depodaki `.vscode/mcp.json` dosyası VS Code'a sunucuyu tanıtır; anahtar ilk b
 | Muayene notu | ✔ | ✔ (kendine alınan) | görüntüleme |
 | Randevu iptal | ✔ | | ✔ (kendi) |
 | Ciro raporu | ✔ | | |
+
+---
+
+## 9. Sunum / Demo Senaryosu
+
+Yaklaşık 5–7 dakikalık canlı gösterim için önerilen sıra. Başlamadan önce `vetklinik.db` dosyası silinip uygulama yeniden çalıştırılırsa örnek veriler temiz hâliyle gelir. Hekimler: **Mert Aydın** hafta içi 10:00–18:00 ve cumartesi 10:00–14:00, **Elif Yıldız** hafta içi 09:00–13:00 ve 14:00–17:00 çalışır.
+
+| # | Hesap | Ne gösterilir | Nereden |
+|---|---|---|---|
+| 1 | Üye – `ayse@ornek.com` | **Randevu al:** Pamuk + *Genel Muayene* + Mert Aydın + yarının (hafta içi) tarihi seçilir; boş saatler jQuery ile `/api/veterinerler/uygun` ucundan canlı gelir. 11:00 seçilip kaydedilir → randevu **Bekliyor** olarak listede görünür. | Randevular → Randevu Al |
+| 2 | Üye – `ayse@ornek.com` | **Çakışma uyarısı:** Aynı hekim ve aynı gün için Karabaş ile **11:15** denenir. 30 dakikalık hizmet süresi 11:00–11:30 randevusuyla çakıştığı için kayıt yapılmaz ve nedeni yazılır. Klinik saatleri dışı (ör. 19:00) da denenebilir. | Randevular → Randevu Al |
+| 3 | Üye – `ayse@ornek.com` | **Veri izolasyonu:** Adres çubuğuna Boncuk'un (başka üyenin hayvanı) id'si yazılır → **404**. | `/EvcilHayvanlar/Details/3` |
+| 4 | Veteriner – `mert.vet@klinik.com` | **Onay:** Mert yalnızca kendisine alınan randevuları görür; 1. adımdaki randevuyu **Onayla** ile onaylar. (Admin hesabıyla aynı işlem *Admin Paneli → Genel Bakış* üzerinden tek tıkla da yapılabilir.) | Randevular |
+| 5 | Veteriner – `mert.vet@klinik.com` | **Muayene notu:** Randevu detayında **Tamamla / Muayene Notu Gir** ile not yazılır; durum *Tamamlandı* olur. Üye hesabına dönüldüğünde not okunabilir ama düzenlenemez. | Randevular → Detay |
+| 6 | Admin – `b231200037@sakarya.edu.tr` | **Admin paneli ve rapor:** Özet sayılar, bekleyen randevular, hizmet bazlı randevu/ciro raporu (LINQ `GroupBy`). Hizmet, veteriner, müsaitlik CRUD ekranları kısaca gezilir. | Admin Paneli menüsü |
+| 7 | Üye – `ayse@ornek.com` | **MCP Inspector:** Profil sayfasında **Yeni Anahtar Üret** ile `vk_…` anahtarı alınır (yalnızca bir kez gösterilir). Aşağıdaki komutla Inspector açılır; `asi_takvimi("Pamuk")`, `uygun_saatler`, ardından `randevu_olustur` (önce boş bir saat, sonra dolu saat → çakışma mesajı) çalıştırılır. Anahtarsız istek **401** döner. | Profil + terminal |
+
+```bash
+npx @modelcontextprotocol/inspector --web --transport http \
+    --server-url http://localhost:5080/mcp \
+    --header "Authorization: Bearer vk_xxxxxxxx"
+```
+
+**Vurgulanacak nokta:** 1., 2. ve 7. adımdaki çakışma mesajları aynıdır, çünkü MVC sayfası, REST API ve MCP aracı aynı `RandevuService` kuralını çağırır (bkz. *3. Mimari*).
