@@ -61,6 +61,14 @@ Uygulama `http://localhost:5080` adresinde açılır. İlk çalıştırmada migr
 
 > Admin e-postası `appsettings.json` içindeki `Seed:AdminEmail` alanından gelir. Bağlantı dizesinde parola yoktur; gerçek bir sunucu kullanılacaksa parola `dotnet user-secrets` ile verilmelidir, depoya konmaz.
 
+### Sorun Giderme
+
+| Sorun | Çözüm |
+|---|---|
+| Örnek verilere baştan dönmek istiyorum | Uygulamayı kapatın, `VetKlinik.Web` içindeki `vetklinik.db*` dosyalarını silin ve `dotnet run` ile yeniden başlatın. Eklediğiniz kayıtlar silinir. |
+| 5080 portu kullanımda | `dotnet run --urls http://localhost:5090` ile başka bir port verin. MCP adresindeki portu da aynı şekilde değiştirin. |
+| MCP veya API isteği 401 dönüyor | **Profil** sayfasından yeni bir erişim anahtarı üretin. Yeni anahtar üretilince eskisi geçersiz olur. |
+
 ---
 
 ## 3. Mimari
